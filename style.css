@@ -1,0 +1,746 @@
+/* =========================================================
+   Vicky Sanchez — Orthoptiste
+   Palette : blanc, bois, vert sauge #87A084, beige
+   Aucune animation ni transition (demande de la cliente)
+   ========================================================= */
+
+:root {
+  --white: #ffffff;
+  --beige: #f4ede3;
+  --beige-dark: #e6d9c6;
+  --wood: #c9a77c;
+  --green: #87a084;
+  --green-dark: #6c8569;
+  --text: #3a3631;
+  --text-soft: #6b645b;
+  --line: #e7dfd3;
+
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
+
+  --max: 1140px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* volontairement vide : pas d'animation sur ce site */
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--white);
+}
+
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.skip {
+  position: absolute; left: -9999px;
+}
+.skip:focus { left: 16px; top: 16px; background: var(--white); padding: 8px 12px; z-index: 10; }
+
+/* ---------- Titres ---------- */
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.15;
+}
+h1 { font-size: clamp(2.8rem, 6vw, 4.4rem); }
+h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 20px; }
+h3 { font-size: 1.55rem; margin-bottom: 10px; }
+h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--green-dark); }
+
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+p + p { margin-top: 14px; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn--green { background: var(--green); color: var(--white); }
+.btn--green:hover { background: var(--green-dark); }
+.btn--outline { border-color: var(--text); color: var(--text); }
+.btn--outline:hover { background: var(--text); color: var(--white); }
+.btn--white { background: var(--white); color: var(--text); }
+.btn--white:hover { background: var(--beige); }
+
+/* ---------- Barre du haut ---------- */
+.topbar {
+  background: var(--green);
+  color: var(--white);
+  font-size: 0.85rem;
+}
+.topbar__inner {
+  display: flex; justify-content: center; gap: 14px;
+  padding-top: 8px; padding-bottom: 8px;
+}
+.topbar a { text-decoration: none; }
+.topbar__sep { opacity: 0.6; }
+
+/* ---------- En-tête ---------- */
+.header {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+.header__inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 22px; padding-bottom: 22px;
+  gap: 24px;
+}
+.logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
+.logo__name {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  font-weight: 500;
+}
+.logo__sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  margin-top: 6px;
+}
+.nav { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+.nav a:not(.btn) {
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+.nav a:not(.btn):hover { color: var(--green-dark); }
+
+/* ---------- Héro ---------- */
+.hero {
+  position: relative;
+  background: var(--beige);
+  overflow: hidden;
+}
+.hero__wood, .wood-panel { filter: brightness(0.88) saturate(1.1); }
+.hero__wood {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 38%;
+  background: url("images/bois.webp") center / cover;
+}
+.hero__inner {
+  position: relative;
+  padding-top: 120px; padding-bottom: 120px;
+}
+.hero__inner > * { max-width: 560px; }
+.hero h1 { margin-bottom: 24px; }
+.hero__lead { font-size: 1.1rem; color: var(--text-soft); margin-bottom: 36px; }
+.hero__actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ---------- Raccourcis ---------- */
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.shortcuts a {
+  text-align: center;
+  padding: 26px 10px;
+  text-decoration: none;
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  font-style: italic;
+  border-right: 1px solid var(--line);
+}
+.shortcuts a:last-child { border-right: none; }
+.shortcuts a:hover { color: var(--green-dark); }
+
+/* ---------- Sections ---------- */
+.section { padding: 100px 0; }
+.section--beige { background: var(--beige); }
+.section__head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+
+/* Présentation */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 72px;
+  align-items: center;
+}
+.wood-panel {
+  background: url("images/bois.webp") center / cover;
+  aspect-ratio: 4 / 5;
+  border-radius: 2px;
+}
+.split__text p { color: var(--text-soft); }
+.values { list-style: none; margin-top: 30px; border-top: 1px solid var(--line); }
+.values li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.values strong { font-weight: 500; color: var(--green-dark); }
+
+/* Cartes soins */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.card {
+  background: var(--white);
+  padding: 38px 32px;
+  border-top: 3px solid var(--green);
+}
+.card p { color: var(--text-soft); font-size: 0.97rem; }
+
+/* Bandeau RDV */
+.cta {
+  background: url("images/bois.webp") center / cover;
+  position: relative;
+}
+.cta::before {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(108, 133, 105, 0.82);
+}
+.cta__inner {
+  position: relative;
+  text-align: center;
+  padding-top: 90px; padding-bottom: 90px;
+  color: var(--white);
+}
+.cta h2, .cta h2 em { color: var(--white); }
+.cta p { margin-bottom: 30px; }
+
+/* Infos pratiques */
+.infos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+.info h3 { padding-bottom: 12px; border-bottom: 1px solid var(--wood); margin-bottom: 18px; }
+.hours div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 0.95rem; }
+.hours dt { font-weight: 400; }
+.hours dd { color: var(--text-soft); text-align: right; }
+.list { list-style: none; }
+.list li { padding: 6px 0 6px 20px; position: relative; color: var(--text-soft); font-size: 0.95rem; }
+.list li::before {
+  content: ""; position: absolute; left: 0; top: 17px;
+  width: 8px; height: 1px; background: var(--green);
+}
+
+/* Contact + carte */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: stretch;
+}
+.contact__line { margin-bottom: 18px; }
+.contact__line span {
+  display: block;
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--green-dark); font-weight: 500;
+}
+.contact__line a { text-decoration: none; }
+.contact .btn { margin-top: 12px; }
+.contact__map { min-height: 420px; border: 8px solid var(--white); }
+.contact__map iframe { width: 100%; height: 100%; min-height: 404px; border: 0; display: block; }
+
+/* ---------- Pied de page ---------- */
+.footer {
+  background: var(--text);
+  color: #e9e3da;
+  font-size: 0.93rem;
+}
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 40px;
+  padding-top: 70px; padding-bottom: 50px;
+}
+.footer .logo__name { color: var(--white); }
+.footer__sub { font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--green); }
+.footer__title {
+  font-family: var(--font-title); font-size: 1.3rem; font-style: italic;
+  color: var(--white); margin-bottom: 12px;
+}
+.footer a { display: block; text-decoration: none; padding: 3px 0; }
+.footer a:hover { color: var(--green); }
+.footer__bottom {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 20px; padding-bottom: 24px;
+  font-size: 0.82rem; opacity: 0.75;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .header__inner { flex-direction: column; }
+  .nav { justify-content: center; gap: 18px; }
+  .hero__wood { display: none; }
+  .hero__inner { padding-top: 80px; padding-bottom: 80px; text-align: center; }
+  .hero__inner > * { margin-left: auto; margin-right: auto; }
+  .hero__actions { justify-content: center; }
+  .shortcuts { grid-template-columns: repeat(2, 1fr); }
+  .shortcuts a:nth-child(2) { border-right: none; }
+  .shortcuts a:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .split, .contact { grid-template-columns: 1fr; gap: 40px; }
+  .wood-panel { aspect-ratio: 16 / 9; }
+  .cards, .infos { grid-template-columns: 1fr 1fr; }
+  .footer__inner { grid-template-columns: 1fr; }
+  .section { padding: 70px 0; }
+}
+@media (max-width: 600px) {
+  .cards, .infos { grid-template-columns: 1fr; }
+  .topbar__inner { flex-direction: column; align-items: center; gap: 0; }
+  .topbar__sep { display: none; }
+}
+
+/* ---------- Photos ---------- */
+/* Portrait du héro, posé à cheval sur le panneau bois */
+.hero__photo {
+  position: absolute;
+  top: 64px; bottom: 64px;
+  right: 12%;
+  width: 30%;
+  max-width: 420px;
+  height: calc(100% - 128px);
+  object-fit: cover;
+  object-position: center 30%;
+  box-shadow: 0 18px 40px rgba(58, 54, 49, 0.18);
+}
+
+/* Photo « À propos » avec un cadre bois décalé derrière */
+.framed { position: relative; }
+.framed::before {
+  content: "";
+  position: absolute;
+  top: 28px; left: -28px; right: 28px; bottom: -28px;
+  background: url("images/bois.webp") center / cover;
+  filter: brightness(0.88) saturate(1.1);
+}
+.framed img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+/* Le lieu */
+.lieu__illustration {
+  width: 100%;
+  height: auto;
+  background: var(--white);
+  padding: 24px;
+  margin-bottom: 32px;
+}
+.lieu__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.lieu__photos figure { margin: 0; }
+.lieu__photos img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.lieu__photos figcaption {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: 1.2rem;
+  margin-top: 12px;
+  text-align: center;
+}
+.section__head p:not(.eyebrow) { color: var(--text-soft); }
+
+@media (max-width: 1100px) {
+  .hero__inner > * { max-width: 480px; }
+}
+@media (max-width: 900px) {
+  .hero__photo { display: none; }
+  .framed { margin: 0 28px 28px 28px; }
+  .framed img { aspect-ratio: 4 / 5; }
+  .lieu__photos { grid-template-columns: 1fr; }
+  .lieu__illustration { padding: 12px; }
+}
+
+/* Les attributs height des <img> ne doivent pas imposer une hauteur fixe */
+.framed img, .lieu__photos img { height: auto; }
+.framed img { object-position: center 40%; }
+
+/* ---------- Logo ---------- */
+.logo { flex-direction: row; align-items: center; gap: 14px; }
+.logo__text { display: flex; flex-direction: column; }
+.logo__img { width: 72px; height: auto; }
+.footer__logo { width: 90px; height: auto; margin-bottom: 14px; opacity: 0.9; }
+
+/* ---------- Comprendre la vision (comparateurs avant / après) ---------- */
+.vision__group {
+  font-size: 1.9rem;
+  margin-top: 30px;
+  text-align: center;
+}
+.vision__group em { font-style: italic; font-weight: 400; color: var(--green-dark); }
+.vision__intro {
+  text-align: center; color: var(--text-soft);
+  max-width: 680px; margin: 0 auto 36px;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  margin-bottom: 70px;
+}
+.compare-grid:last-child { margin-bottom: 0; }
+
+.compare { margin: 0; }
+.compare__stage {
+  --pos: 50%;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: pan-y;           /* le défilement vertical reste possible au doigt */
+  user-select: none;
+  background: var(--beige-dark);
+}
+.compare__stage:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+.compare__base, .compare__after { position: absolute; inset: 0; }
+.compare__after { clip-path: inset(0 0 0 var(--pos)); }
+
+/* Les scènes */
+.scene { position: absolute; inset: 0; }
+.scene img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.scene--near {
+  background: url("images/bois.webp") center / cover;
+  display: flex; align-items: center; justify-content: center;
+  padding: 7% 9% 32%;
+}
+.paper {
+  background: #fffdf8;
+  padding: 7% 8%;
+  width: 100%;
+  box-shadow: 0 6px 18px rgba(58, 54, 49, 0.18);
+}
+.paper__kicker { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green-dark); }
+.paper__title { font-family: var(--font-title); font-size: 1.6rem; line-height: 1.2; margin: 4px 0 8px; }
+.paper__text { font-size: 0.95rem; line-height: 1.55; }
+.paper__small { font-size: 0.72rem; color: var(--text-soft); margin-top: 8px; }
+.scene--color img { height: 70%; }
+.swatches { display: flex; height: 30%; }
+.swatches span { flex: 1; }
+
+/* Les effets appliqués sur la moitié droite */
+.fx-myopie         { filter: blur(5px); transform: scale(1.04); }
+.fx-hypermetropie  { filter: blur(2.2px); transform: scale(1.02); }
+.fx-presbytie      { filter: blur(3.5px) contrast(0.9); transform: scale(1.03); }
+.fx-astigmatisme   { filter: url(#f-astigmatisme); }
+.fx-deuteranopie   { filter: url(#f-deuteranopie); }
+.fx-protanopie     { filter: url(#f-protanopie); }
+.fx-tritanopie     { filter: url(#f-tritanopie); }
+.fx-achromatopsie  { filter: grayscale(1) brightness(1.12) blur(0.8px); }
+
+/* Ligne de séparation */
+.compare__line {
+  position: absolute; top: 0; bottom: 0;
+  left: var(--pos);
+  width: 2px; margin-left: -1px;
+  background: var(--white);
+  pointer-events: none;
+}
+.compare__line span {
+  position: absolute; top: 34%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--white); color: var(--green-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem; letter-spacing: 0.1em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Étiquettes */
+.compare__tag {
+  position: absolute; top: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 4px 12px;
+  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  font-weight: 500;
+  pointer-events: none;
+}
+.compare__tag--left { left: 12px; }
+.compare__tag--right { right: 12px; background: var(--green); color: var(--white); }
+
+/* Explication posée sur l'image */
+.compare { position: relative; }
+.compare__explain {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.93);
+  padding: 14px 20px 16px;
+  pointer-events: none;
+}
+.compare__explain h4 {
+  font-family: var(--font-title); font-weight: 500; font-size: 1.4rem; line-height: 1.2;
+}
+.compare__explain p { font-size: 0.88rem; line-height: 1.5; color: var(--text-soft); margin-top: 2px; }
+
+/* Consigne selon l'appareil */
+.hint-touch { display: none; }
+@media (hover: none) {
+  .hint-mouse { display: none; }
+  .hint-touch { display: inline; }
+}
+
+@media (max-width: 900px) {
+  .compare-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  /* Sur petit écran, l'explication passe juste sous l'image pour ne pas la masquer */
+  .compare__explain { position: static; background: var(--white); border-top: 3px solid var(--green); }
+  .scene--near { padding: 7% 9%; }
+  .paper__title { font-size: 1.25rem; }
+  .paper__text { font-size: 0.85rem; }
+}
+
+/* Ajustement : la scène s'arrête au-dessus du bandeau d'explication */
+.scene { bottom: 26%; }
+.compare__explain { min-height: 26%; background: rgba(255, 255, 255, 0.97); }
+.scene--near { padding: 6% 9%; }
+.scene--color img { height: 76%; }
+.swatches { height: 24%; }
+@media (max-width: 600px) {
+  .scene { bottom: 0; }
+  .compare__explain { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .compare[data-effect="hypermetropie"] .compare__stage,
+  .compare[data-effect="presbytie"] .compare__stage { aspect-ratio: 1 / 1; }
+  .scene--near { padding: 16% 6% 6%; }
+  .paper { padding: 6% 7%; }
+}
+
+/* =========================================================
+   Pages intérieures
+   ========================================================= */
+/* Lien actif du menu */
+.nav a[aria-current="page"]:not(.btn) {
+  color: var(--green-dark);
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1px;
+}
+
+/* Bandeau en haut de chaque page */
+.page-hero {
+  position: relative;
+  background: var(--beige);
+  overflow: hidden;
+}
+.page-hero__wood {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 22%;
+  background: url("images/bois.webp") center / cover;
+  filter: brightness(0.88) saturate(1.1);
+}
+.page-hero__inner { position: relative; padding-top: 70px; padding-bottom: 70px; }
+.page-hero__inner > * { max-width: 680px; }
+.page-hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 18px; }
+.page-hero__lead { font-size: 1.08rem; color: var(--text-soft); }
+
+.breadcrumb {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--green-dark); font-weight: 500;
+  margin-bottom: 18px;
+}
+.breadcrumb a { text-decoration: none; color: var(--text-soft); }
+.breadcrumb a:hover { color: var(--green-dark); }
+
+/* Lien « En savoir plus » */
+.link-more {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--green-dark);
+  text-decoration: none;
+  border-bottom: 1px solid var(--green);
+  padding-bottom: 3px;
+}
+.link-more::after { content: "  →"; }
+.link-more:hover { color: var(--text); border-color: var(--text); }
+.center { text-align: center; }
+.mt { margin-top: 10px; }
+
+/* Cartes cliquables (accueil) */
+.card--link { display: block; text-decoration: none; }
+.card--link .link-more { margin-top: 16px; }
+.card--link:hover { background: #fffdf8; }
+.card--link:hover h3 { color: var(--green-dark); }
+
+/* Aperçu « Comprendre la vision » sur l'accueil */
+.split--vision { grid-template-columns: 1fr 1.25fr; }
+.compare-grid--one { grid-template-columns: 1fr; margin-bottom: 0; }
+
+/* Sommaire de la page soins */
+.toc {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px 26px;
+  padding-top: 26px; padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.toc a {
+  font-family: var(--font-title); font-style: italic; font-size: 1.2rem;
+  text-decoration: none;
+}
+.toc a:hover { color: var(--green-dark); }
+
+/* Détail d'un soin */
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 60px;
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+.detail:first-child { padding-top: 0; }
+.detail__head h2 { margin-bottom: 8px; }
+.detail__sub { font-family: var(--font-title); font-style: italic; font-size: 1.25rem; color: var(--green-dark); }
+.detail__body p { color: var(--text-soft); }
+.detail__body h3 { font-size: 1.3rem; margin-top: 26px; }
+.note {
+  margin-top: 40px; text-align: center;
+  font-size: 0.92rem; color: var(--text-soft);
+}
+
+/* Parcours */
+.narrow { max-width: 760px; }
+.timeline { list-style: none; border-left: 1px solid var(--wood); margin-left: 8px; }
+.timeline li {
+  display: grid; grid-template-columns: 110px 1fr; gap: 20px;
+  padding: 0 0 30px 28px; position: relative;
+}
+.timeline li::before {
+  content: ""; position: absolute; left: -5px; top: 10px;
+  width: 9px; height: 9px; border-radius: 50%; background: var(--green);
+}
+.timeline__year { font-family: var(--font-title); font-size: 1.3rem; color: var(--green-dark); }
+.timeline strong { font-weight: 500; }
+.timeline p { color: var(--text-soft); font-size: 0.95rem; }
+
+/* Mentions légales */
+.legal h2 { font-size: 1.6rem; margin: 34px 0 10px; }
+.legal h2:first-child { margin-top: 0; }
+.legal p { color: var(--text-soft); }
+
+@media (max-width: 900px) {
+  .page-hero__wood { display: none; }
+  .page-hero__inner { padding-top: 50px; padding-bottom: 50px; text-align: center; }
+  .page-hero__inner > * { margin-left: auto; margin-right: auto; }
+  .breadcrumb { justify-content: center; }
+  .split--vision { grid-template-columns: 1fr; }
+  .detail { grid-template-columns: 1fr; gap: 16px; padding: 40px 0; }
+  .timeline li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* En-tête : le logo et le menu restent sur une seule ligne sur ordinateur */
+.logo { flex-shrink: 0; white-space: nowrap; }
+@media (min-width: 1101px) {
+  .nav { flex-wrap: nowrap; gap: 26px; white-space: nowrap; }
+}
+@media (max-width: 1100px) {
+  .header__inner { flex-direction: column; }
+  .nav { justify-content: center; gap: 12px 22px; }
+}
+
+/* =========================================================
+   Bandeaux « gros plan sur l'œil » (images d'iris en fond)
+   ========================================================= */
+.eye-band {
+  position: relative;
+  background-color: #141513;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #f2ede6;
+}
+.eye-band--right { background-position: right center; }
+.eye-band--left  { background-position: left center; }
+/* Voile sombre côté texte pour la lisibilité */
+.eye-band::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(16,17,15,0.92) 0%, rgba(16,17,15,0.75) 38%, rgba(16,17,15,0) 70%);
+}
+.eye-band--left::before {
+  background: linear-gradient(270deg, rgba(16,17,15,0.92) 0%, rgba(16,17,15,0.75) 38%, rgba(16,17,15,0) 70%);
+}
+.eye-band__inner {
+  position: relative;
+  min-height: 520px;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 90px; padding-bottom: 90px;
+}
+.eye-band__inner > * { max-width: 500px; }
+.eye-band--left .eye-band__inner { align-items: flex-end; text-align: right; }
+.eye-band h2, .eye-band h2 em { color: #ffffff; }
+.eye-band h2 em { color: #b9cdb5; }
+.eye-band .eyebrow { color: #b9cdb5; }
+.eye-band p { color: rgba(242, 237, 230, 0.85); }
+.link-more--light { color: #ffffff; border-color: #b9cdb5; }
+.link-more--light:hover { color: #b9cdb5; border-color: #b9cdb5; }
+
+/* Bandeau de page avec iris (page Comprendre la vision) */
+.page-hero--eye {
+  background-color: #141513;
+  background-size: cover;
+  background-position: right center;
+}
+.page-hero--eye::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(16,17,15,0.93) 0%, rgba(16,17,15,0.78) 45%, rgba(16,17,15,0.1) 80%);
+}
+.page-hero--eye .page-hero__inner { padding-top: 100px; padding-bottom: 100px; }
+.page-hero--eye h1, .page-hero--eye h1 em { color: #ffffff; }
+.page-hero--eye h1 em { color: #b9cdb5; }
+.page-hero--eye .page-hero__lead { color: rgba(242, 237, 230, 0.85); }
+.page-hero--eye .breadcrumb, .page-hero--eye .breadcrumb a { color: #b9cdb5; }
+
+@media (max-width: 900px) {
+  /* Sur téléphone : voile plus uniforme, texte centré */
+  .eye-band::before, .eye-band--left::before, .page-hero--eye::before {
+    background: rgba(16, 17, 15, 0.72);
+  }
+  .eye-band__inner, .eye-band--left .eye-band__inner { align-items: center; text-align: center; min-height: 420px; }
+  .eye-band--right, .page-hero--eye { background-position: 70% center; }
+  .eye-band--left { background-position: 30% center; }
+}
+
+/* Bandeaux photo : sur téléphone, on centre sur l'œil */
+@media (max-width: 900px) {
+  .eye-band { background-position: center center; }
+}
+.legal a { color: var(--green-dark); }

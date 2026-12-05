@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comprendre la vision : myopie, astigmatisme, daltonisme… — Vicky Sanchez</title>
+  <meta name="description" content="Simulations avant / après : myopie, hypermétropie, astigmatisme, presbytie, deutéranopie, protanopie, tritanopie et achromatopsie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- ========== EN-TÊTE (commun à toutes les pages) ========== -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>385 rue Léon Foucault, 13100 Aix-en-Provence</span>
+      <span class="topbar__sep">|</span>
+      <a href="tel:+33612636730">06 12 63 67 30</a>
+      <span class="topbar__sep">|</span>
+      <a href="mailto:Vicky.orthoptie@gmail.com">Vicky.orthoptie@gmail.com</a>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" data-page="accueil">
+        <img class="logo__img" src="images/logo.png" alt="" width="400" height="206">
+        <span class="logo__text">
+          <span class="logo__name">Vicky Sanchez</span>
+          <span class="logo__sub">Orthoptiste</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="orthoptiste-aix-en-provence.html" data-page="apropos">Vicky Sanchez</a>
+        <a href="soins-orthoptie.html" data-page="soins">Les soins</a>
+        <a href="comprendre-la-vision.html" data-page="vision" aria-current="page">Comprendre la vision</a>
+        <a href="cabinet-maison-de-sante-bastide.html" data-page="cabinet">Le cabinet</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+        <a href="https://www.doctolib.fr/orthoptiste/aix-en-provence/vicky-sanchez" class="btn btn--green" target="_blank" rel="noopener">Prendre rendez-vous</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ========== BANDEAU DE PAGE ========== -->
+    <section class="page-hero page-hero--eye" style="background-image:url('images/photo-iris-noir.webp')">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Comprendre la vision</span></nav>
+        <h1>Comprendre <em>la vision</em></h1>
+        <p class="page-hero__lead">Sur chaque image, la partie gauche montre une vision normale et la partie droite la vision avec le trouble. <span class="hint-mouse">Passez la souris sur l'image de gauche à droite pour comparer.</span><span class="hint-touch">Faites glisser votre doigt sur l'image pour comparer.</span></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h3 class="vision__group">Les défauts de réfraction <em>(amétropies)</em></h3>
+        <p class="vision__intro">Quand l'œil ne fait pas converger la lumière exactement sur la rétine, la vision devient floue. Ces défauts se corrigent par des lunettes ou des lentilles.</p>
+        <div class="compare-grid">
+        <figure class="compare" data-effect="myopie">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec myopie" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene"><img src="images/maison-sante.webp" alt="" width="918" height="506"></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Myopie</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Myopie</h4>
+            <p>L'œil est trop « long » : l'image se forme en avant de la rétine. La vision de loin est floue, alors que la vision de près reste nette.</p>
+          </figcaption>
+        </figure>
+        <figure class="compare" data-effect="hypermetropie">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec hypermétropie" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene scene--near"><div class="paper">
+              <p class="paper__kicker">Lecture de près</p>
+              <p class="paper__title">Le marché du samedi</p>
+              <p class="paper__text">Tomates, abricots, lavande et fromages de chèvre : chaque samedi matin, les étals s'installent sous les platanes du cours.</p>
+              <p class="paper__small">Petits caractères : notice, ordonnance, écran de téléphone.</p>
+            </div></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Hypermétropie</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Hypermétropie</h4>
+            <p>L'œil est trop « court » : l'image se forme en arrière de la rétine. L'œil force pour faire la mise au point, surtout de près : flou, fatigue visuelle, maux de tête.</p>
+          </figcaption>
+        </figure>
+        <figure class="compare" data-effect="astigmatisme">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec astigmatisme" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene"><img src="images/maison-sante.webp" alt="" width="918" height="506"></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Astigmatisme</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Astigmatisme</h4>
+            <p>La cornée n'est pas parfaitement ronde : les contours sont étirés ou dédoublés dans une direction, de loin comme de près.</p>
+          </figcaption>
+        </figure>
+        <figure class="compare" data-effect="presbytie">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec presbytie" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene scene--near"><div class="paper">
+              <p class="paper__kicker">Lecture de près</p>
+              <p class="paper__title">Le marché du samedi</p>
+              <p class="paper__text">Tomates, abricots, lavande et fromages de chèvre : chaque samedi matin, les étals s'installent sous les platanes du cours.</p>
+              <p class="paper__small">Petits caractères : notice, ordonnance, écran de téléphone.</p>
+            </div></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Presbytie</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Presbytie</h4>
+            <p>À partir de 42 ans environ, le cristallin perd sa souplesse : la vision de près devient floue et l'on éloigne son texte pour lire.</p>
+          </figcaption>
+        </figure>
+        </div>
+
+        <h3 class="vision__group">La vision <em>des couleurs</em></h3>
+        <p class="vision__intro">Le daltonisme est le plus souvent héréditaire et touche environ 8 % des hommes et 0,5 % des femmes. Il se dépiste simplement au cabinet.</p>
+        <div class="compare-grid">
+        <figure class="compare" data-effect="deuteranopie">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec deutéranopie" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene scene--color"><img src="images/maison-sante.webp" alt="" width="918" height="506"><div class="swatches"><span style="background:#d7263d"></span><span style="background:#f08a24"></span><span style="background:#f2d43a"></span><span style="background:#5aa832"></span><span style="background:#2b7bd6"></span><span style="background:#8a4fbf"></span><span style="background:#e86fa8"></span><span style="background:#7a4b2a"></span></div></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Deutéranopie</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Deutéranopie</h4>
+            <p>Absence des cônes sensibles au vert : le rouge, le vert, l'orange et le marron se confondent. C'est la forme de daltonisme la plus fréquente.</p>
+          </figcaption>
+        </figure>
+        <figure class="compare" data-effect="protanopie">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec protanopie" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene scene--color"><img src="images/maison-sante.webp" alt="" width="918" height="506"><div class="swatches"><span style="background:#d7263d"></span><span style="background:#f08a24"></span><span style="background:#f2d43a"></span><span style="background:#5aa832"></span><span style="background:#2b7bd6"></span><span style="background:#8a4fbf"></span><span style="background:#e86fa8"></span><span style="background:#7a4b2a"></span></div></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Protanopie</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Protanopie</h4>
+            <p>Absence des cônes sensibles au rouge : les rouges paraissent sombres et se confondent avec les verts et les marrons.</p>
+          </figcaption>
+        </figure>
+        <figure class="compare" data-effect="tritanopie">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec tritanopie" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene scene--color"><img src="images/maison-sante.webp" alt="" width="918" height="506"><div class="swatches"><span style="background:#d7263d"></span><span style="background:#f08a24"></span><span style="background:#f2d43a"></span><span style="background:#5aa832"></span><span style="background:#2b7bd6"></span><span style="background:#8a4fbf"></span><span style="background:#e86fa8"></span><span style="background:#7a4b2a"></span></div></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Tritanopie</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Tritanopie</h4>
+            <p>Absence des cônes sensibles au bleu, beaucoup plus rare : confusion entre le bleu et le vert, et entre le jaune et le rose.</p>
+          </figcaption>
+        </figure>
+        <figure class="compare" data-effect="achromatopsie">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec achromatopsie" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene scene--color"><img src="images/maison-sante.webp" alt="" width="918" height="506"><div class="swatches"><span style="background:#d7263d"></span><span style="background:#f08a24"></span><span style="background:#f2d43a"></span><span style="background:#5aa832"></span><span style="background:#2b7bd6"></span><span style="background:#8a4fbf"></span><span style="background:#e86fa8"></span><span style="background:#7a4b2a"></span></div></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Achromatopsie</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Achromatopsie</h4>
+            <p>Absence de vision des couleurs : le monde est perçu en nuances de gris, souvent avec une baisse de la netteté et une forte gêne à la lumière.</p>
+          </figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filtres de simulation des couleurs (matrices de Machado et al., 2009) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="f-protanopie"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
+      <filter id="f-deuteranopie"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
+      <filter id="f-tritanopie"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+      <filter id="f-astigmatisme" x="-5%" y="-5%" width="110%" height="110%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3.5 0.8" result="flou"/>
+        <feOffset in="flou" dx="5" dy="-3" result="double"/>
+        <feComposite in="flou" in2="double" operator="arithmetic" k1="0" k2="0.6" k3="0.4" k4="0"/>
+      </filter>
+    </svg>
+
+    <!-- ========== BANDEAU RDV ========== -->
+    <section class="cta">
+      <div class="container cta__inner">
+        <h2>Prenez rendez-vous <em>simplement en ligne</em></h2>
+        <p>Consultez les disponibilités et réservez votre séance en quelques clics.</p>
+        <a href="https://www.doctolib.fr/orthoptiste/aix-en-provence/vicky-sanchez" class="btn btn--white" target="_blank" rel="noopener">Réserver sur Doctolib</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIED DE PAGE (commun à toutes les pages) ========== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <img class="footer__logo" src="images/logo-blanc.png" alt="" width="400" height="206">
+        <p class="logo__name">Vicky Sanchez</p>
+        <p class="footer__sub">Orthoptiste</p>
+      </div>
+      <div>
+        <p class="footer__title">Liens utiles</p>
+        <a href="index.html">Accueil</a>
+        <a href="orthoptiste-aix-en-provence.html">Vicky Sanchez</a>
+        <a href="soins-orthoptie.html">Les soins</a>
+        <a href="comprendre-la-vision.html">Comprendre la vision</a>
+        <a href="cabinet-maison-de-sante-bastide.html">Le cabinet</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <p class="footer__title">Nous contacter</p>
+        <p>Maison de santé de la Bastide<br>385 rue Léon Foucault<br>13100 Aix-en-Provence</p>
+        <a href="tel:+33612636730">06 12 63 67 30</a>
+        <a href="mailto:Vicky.orthoptie@gmail.com">Vicky.orthoptie@gmail.com</a>
+        <a href="https://www.doctolib.fr/orthoptiste/aix-en-provence/vicky-sanchez" target="_blank" rel="noopener">Prendre rendez-vous sur Doctolib</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Vicky Sanchez — Orthoptiste</span>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="vision.js"></script>
+
+</body>
+</html>
