@@ -744,3 +744,44 @@ p + p { margin-top: 14px; }
   .eye-band { background-position: center center; }
 }
 .legal a { color: var(--green-dark); }
+
+/* =========================================================
+   Menu : les liens ont l'apparence de boutons (sans animation)
+   ========================================================= */
+.nav a:not(.btn) {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--beige-dark);
+  border-radius: 2px;
+  background: var(--beige);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.nav a:not(.btn):hover {
+  background: var(--white);
+  border-color: var(--green);
+  color: var(--green-dark);
+}
+.nav a:not(.btn):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+/* Page en cours : bouton cerclé de vert, sans soulignement */
+.nav a[aria-current="page"]:not(.btn) {
+  background: var(--white);
+  border-color: var(--green);
+  color: var(--green-dark);
+  font-weight: 500;
+  text-decoration: none;
+}
+.nav .btn { padding: 11px 20px; }
+@media (min-width: 1101px) {
+  .nav { gap: 10px; }
+}
+@media (max-width: 1100px) {
+  .nav { gap: 8px; }
+}
+@media (max-width: 600px) {
+  .nav a:not(.btn) { padding: 9px 12px; font-size: 0.82rem; }
+}
