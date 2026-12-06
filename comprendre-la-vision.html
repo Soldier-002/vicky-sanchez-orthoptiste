@@ -41,7 +41,7 @@
         <a href="comprendre-la-vision.html" data-page="vision" aria-current="page">Comprendre la vision</a>
         <a href="cabinet-maison-de-sante-bastide.html" data-page="cabinet">Le cabinet</a>
         <a href="contact.html" data-page="contact">Contact</a>
-        <a href="https://www.doctolib.fr/orthoptiste/aix-en-provence/vicky-sanchez" class="btn btn--green" target="_blank" rel="noopener">Prendre rendez-vous</a>
+        <a href="https://www.doctolib.fr/orthoptiste/aix-en-provence/vicky-sanchez" class="btn btn--green btn--doctolib" target="_blank" rel="noopener">Rendez-vous <img class="btn__doctolib" src="images/doctolib-blanc.svg" alt="Doctolib" width="136" height="36"></a>
       </nav>
     </div>
   </header>
@@ -59,6 +59,44 @@
 
     <section class="section">
       <div class="container">
+        <div class="vision-tabs" role="tablist" aria-label="Choisir un thème">
+          <button type="button" class="vision-tabs__tab" role="tab" id="onglet-vertiges" aria-controls="vertiges" aria-selected="true">Vertiges</button>
+          <button type="button" class="vision-tabs__tab" role="tab" id="onglet-ametropie" aria-controls="ametropie" aria-selected="false" tabindex="-1">Amétropie</button>
+          <button type="button" class="vision-tabs__tab" role="tab" id="onglet-couleurs" aria-controls="couleurs" aria-selected="false" tabindex="-1">Vision des couleurs</button>
+        </div>
+
+        <div class="vision-panel" role="tabpanel" id="vertiges" aria-labelledby="onglet-vertiges">
+        <h3 class="vision__group">Les vertiges <em>d'origine visuelle</em></h3>
+        <p class="vision__intro">Quand les deux yeux ont du mal à travailler ensemble, le cerveau reçoit des images qui ne coïncident pas : sensation d'instabilité, vertiges, vision double, nausées ou fatigue. Un bilan orthoptique permet d'en rechercher la cause visuelle et, si besoin, de la rééduquer.</p>
+        <div class="compare-grid">
+        <figure class="compare" data-effect="diplopie">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec vision double" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene"><img src="images/maison-sante.webp" alt="" width="918" height="506"></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Vision double</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Vision double</h4>
+            <p>Les deux yeux ne visent plus exactement le même point : l'image est dédoublée. Elle peut apparaître en fin de journée, à la fatigue ou lors d'un trouble de la convergence.</p>
+          </figcaption>
+        </figure>
+        <figure class="compare" data-effect="vertige">
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec vertige visuel" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene"><img src="images/maison-sante.webp" alt="" width="918" height="506"></div>
+            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
+            <span class="compare__tag compare__tag--left">Vision normale</span>
+            <span class="compare__tag compare__tag--right">Vertige visuel</span>
+          </div>
+          <figcaption class="compare__explain">
+            <h4>Vertige visuel</h4>
+            <p>Images instables, légèrement penchées et dédoublées : l'équilibre est perturbé, surtout dans les lieux très chargés visuellement (supermarché, foule, écrans).</p>
+          </figcaption>
+        </figure>
+        </div>
+        </div>
+
+        <div class="vision-panel" role="tabpanel" id="ametropie" aria-labelledby="onglet-ametropie">
         <h3 class="vision__group">Les défauts de réfraction <em>(amétropies)</em></h3>
         <p class="vision__intro">Quand l'œil ne fait pas converger la lumière exactement sur la rétine, la vision devient floue. Ces défauts se corrigent par des lunettes ou des lentilles.</p>
         <div class="compare-grid">
@@ -121,7 +159,9 @@
           </figcaption>
         </figure>
         </div>
+        </div>
 
+        <div class="vision-panel" role="tabpanel" id="couleurs" aria-labelledby="onglet-couleurs">
         <h3 class="vision__group">La vision <em>des couleurs</em></h3>
         <p class="vision__intro">Le daltonisme est le plus souvent héréditaire et touche environ 8 % des hommes et 0,5 % des femmes. Il se dépiste simplement au cabinet.</p>
         <div class="compare-grid">
@@ -174,6 +214,7 @@
           </figcaption>
         </figure>
         </div>
+        </div>
       </div>
     </section>
 
@@ -187,6 +228,10 @@
         <feOffset in="flou" dx="5" dy="-3" result="double"/>
         <feComposite in="flou" in2="double" operator="arithmetic" k1="0" k2="0.6" k3="0.4" k4="0"/>
       </filter>
+      <filter id="f-diplopie" x="-5%" y="-5%" width="110%" height="110%">
+        <feOffset in="SourceGraphic" dx="18" dy="4" result="double"/>
+        <feComposite in="SourceGraphic" in2="double" operator="arithmetic" k1="0" k2="0.55" k3="0.45" k4="0"/>
+      </filter>
     </svg>
 
     <!-- ========== BANDEAU RDV ========== -->
@@ -194,7 +239,7 @@
       <div class="container cta__inner">
         <h2>Prenez rendez-vous <em>simplement en ligne</em></h2>
         <p>Consultez les disponibilités et réservez votre séance en quelques clics.</p>
-        <a href="https://www.doctolib.fr/orthoptiste/aix-en-provence/vicky-sanchez" class="btn btn--white" target="_blank" rel="noopener">Réserver sur Doctolib</a>
+        <a href="https://www.doctolib.fr/orthoptiste/aix-en-provence/vicky-sanchez" class="btn btn--white btn--doctolib" target="_blank" rel="noopener">Réserver <span class="btn__sur">sur <img class="btn__doctolib" src="images/doctolib.svg" alt="Doctolib" width="136" height="36"></span></a>
       </div>
     </section>
   </main>
@@ -218,7 +263,7 @@
       </div>
       <div>
         <p class="footer__title">Nous contacter</p>
-        <p>Maison de santé de la Bastide<br>385 rue Léon Foucault<br>13100 Aix-en-Provence</p>
+        <p>Maison de Santé de la Bastide<br>385 rue Léon Foucault<br>13100 Aix-en-Provence</p>
         <a href="tel:+33612636730">06 12 63 67 30</a>
         <a href="mailto:Vicky.orthoptie@gmail.com">Vicky.orthoptie@gmail.com</a>
         <a href="https://www.doctolib.fr/orthoptiste/aix-en-provence/vicky-sanchez" target="_blank" rel="noopener">Prendre rendez-vous sur Doctolib</a>

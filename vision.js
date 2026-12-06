@@ -36,3 +36,38 @@ document.querySelectorAll(".compare").forEach(function (figure) {
 
   setPos(50);
 });
+
+/* Onglets : Vertiges / Amétropie / Vision des couleurs
+   - Un clic affiche le thème choisi, sans animation.
+   - Au clavier : flèches gauche / droite entre les onglets.
+   - L'adresse de la page garde le thème (#vertiges, #ametropie, #couleurs). */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".vision-tabs__tab"));
+  if (!tabs.length) return;
+
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      show(tab);
+      history.replaceState(null, "", "#" + tab.getAttribute("aria-controls"));
+    });
+    tab.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) { e.preventDefault(); show(next, true); next.click(); }
+    });
+  });
+
+  var fromHash = tabs.filter(function (t) { return "#" + t.getAttribute("aria-controls") === location.hash; })[0];
+  show(fromHash || tabs[0]);
+})();

@@ -785,3 +785,172 @@ p + p { margin-top: 14px; }
 @media (max-width: 600px) {
   .nav a:not(.btn) { padding: 9px 12px; font-size: 0.82rem; }
 }
+
+/* ---------- Bandeau du cabinet : dessin encadré de bois à la place du panneau bois ---------- */
+.page-hero--dessin .page-hero__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 64px;
+  align-items: center;
+  padding-bottom: 98px;
+}
+.page-hero--dessin .page-hero__inner > * { max-width: none; }
+.framed--dessin { margin-left: 28px; }
+.framed--dessin img {
+  aspect-ratio: 1800 / 599;
+  object-fit: contain;
+  background: var(--white);
+  padding: 14px;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) {
+  .page-hero--dessin .page-hero__inner { grid-template-columns: 1fr; gap: 40px; }
+  .framed--dessin { margin: 0 0 0 28px; }
+  .framed--dessin img { aspect-ratio: 1800 / 599; padding: 8px; }
+}
+
+/* ---------- Logo Doctolib dans les boutons de rendez-vous ---------- */
+.btn__doctolib {
+  display: inline-block;
+  height: 1.15em; width: auto;
+  vertical-align: 0.12em; /* pied du logo posé sur la ligne du texte */
+  margin: -0.3em 0 -0.3em 4px;
+}
+.btn__sur { white-space: nowrap; }
+@media (min-width: 1101px) {
+  .nav a:not(.btn) { padding: 10px 13px; }
+  .nav .btn { padding: 11px 16px; flex: none; }
+  .nav { flex: none; }
+}
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .nav { gap: 7px; }
+  .nav a:not(.btn) { padding: 10px 9px; }
+  .nav .btn { padding: 11px 12px; }
+}
+
+/* ---------- Comprendre la vision : onglets ---------- */
+.fx-diplopie { filter: url(#f-diplopie); }
+.fx-vertige  { filter: url(#f-diplopie) blur(1.2px); transform: rotate(-4deg) scale(1.12); }
+
+.vision-tabs {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.vision-tabs__tab {
+  font: inherit;
+  font-size: 0.95rem; letter-spacing: 0.05em;
+  padding: 13px 26px;
+  border: 1px solid var(--beige-dark);
+  border-radius: 2px;
+  background: var(--beige);
+  color: var(--text);
+  cursor: pointer;
+}
+.vision-tabs__tab:hover { background: var(--white); border-color: var(--green); color: var(--green-dark); }
+.vision-tabs__tab:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.vision-tabs__tab[aria-selected="true"] {
+  background: var(--green); border-color: var(--green); color: var(--white);
+}
+.vision-panel[hidden] { display: none; }
+.vision-panel .vision__group { margin-top: 40px; }
+@media (max-width: 600px) {
+  .vision-tabs { gap: 8px; }
+  .vision-tabs__tab { padding: 11px 16px; font-size: 0.88rem; }
+}
+
+/* ---------- Page Contact : rappels de bois ---------- */
+/* Petit filet de bois sous les titres */
+.wood-rule {
+  display: block;
+  width: 70px; height: 4px;
+  margin: 18px auto 0;
+  background: url("images/bois.webp") center / cover;
+  filter: brightness(0.8) saturate(1.15);
+}
+
+/* Carte des coordonnées : fond blanc, liseré bois à gauche */
+.contact__card {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 40px 40px 40px 52px;
+  align-self: center;
+}
+.contact__card::before {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: 10px;
+  background: url("images/bois.webp") center / cover;
+  filter: brightness(0.85) saturate(1.1);
+}
+.contact__card .contact__line {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.contact__card .contact__line span { color: #8a6a45; margin-bottom: 4px; }
+.contact__card .btn { margin-top: 8px; }
+
+/* Carte Google encadrée de bois, en relief */
+.wood-frame {
+  position: relative;
+  padding: 18px;
+  border: 0;
+  background: url("images/bois.webp") center / cover;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.35),   /* arête éclairée */
+    inset -2px -2px 0 rgba(0, 0, 0, 0.25),       /* arête dans l'ombre */
+    0 18px 36px rgba(58, 54, 49, 0.22),          /* le cadre se détache du mur */
+    0 4px 10px rgba(58, 54, 49, 0.15);
+}
+.wood-frame::before { /* assombrit légèrement le bois, comme ailleurs sur le site */
+  content: "";
+  position: absolute; inset: 0;
+  background: rgba(60, 40, 20, 0.12);
+  pointer-events: none;
+}
+.wood-frame iframe {
+  position: relative;
+  border: 4px solid var(--white);
+  box-shadow: inset 0 0 0 1px var(--line), 0 0 0 1px rgba(0, 0, 0, 0.25); /* feuillure du cadre */
+  min-height: 440px;
+}
+.contact__map.wood-frame { min-height: 0; }
+
+/* Horaires : carte blanche sur fond beige, cadre bois décalé comme la photo de Vicky */
+.hours-card {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.hours-card::before {
+  content: "";
+  position: absolute;
+  top: 22px; left: -22px; right: 22px; bottom: -22px;
+  background: url("images/bois.webp") center / cover;
+  filter: brightness(0.88) saturate(1.1);
+}
+.hours-card > * { position: relative; }
+.hours-card h3, .hours-card .hours { background: var(--white); }
+.hours-card h3 {
+  padding: 36px 44px 14px;
+  margin-bottom: 0;
+  border-bottom: 0;
+  text-align: center;
+}
+.hours-card h3 em { font-style: italic; font-weight: 400; color: var(--green-dark); }
+.hours-card .hours { padding: 6px 44px 34px; }
+.hours-card .hours div { border-bottom: 1px solid var(--line); padding: 11px 0; }
+.hours-card .hours div:last-child { border-bottom: 0; }
+.hours-card .hours dd { color: var(--text-soft); }
+
+@media (max-width: 600px) {
+  .contact__card { padding: 30px 24px 30px 36px; }
+  .wood-frame { padding: 12px; }
+  .wood-frame iframe { min-height: 340px; }
+  .hours-card { margin: 0 14px 0 22px; }
+  .hours-card::before { top: 14px; left: -14px; right: 14px; bottom: -14px; }
+  .hours-card h3 { padding: 28px 22px 10px; }
+  .hours-card .hours { padding: 4px 22px 26px; }
+}
