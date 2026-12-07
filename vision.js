@@ -15,9 +15,17 @@ document.querySelectorAll(".compare").forEach(function (figure) {
   after.appendChild(clone);
   base.after(after);
 
+  var focus = figure.dataset.mode === "focus";
+  if (focus) stage.classList.add("compare__stage--focus");
+
   function setPos(percent) {
     percent = Math.max(0, Math.min(100, percent));
     stage.style.setProperty("--pos", percent + "%");
+    if (focus) {
+      // Mise au point façon appareil photo : net seulement vers 60 %, flou de part et d'autre
+      var ecart = Math.max(0, Math.abs(percent - 60) - 4);
+      stage.style.setProperty("--flou", (ecart * 0.11).toFixed(2) + "px");
+    }
     stage.setAttribute("aria-valuenow", Math.round(percent));
   }
 
@@ -34,7 +42,7 @@ document.querySelectorAll(".compare").forEach(function (figure) {
     if (e.key === "ArrowRight") { setPos(now + 5); e.preventDefault(); }
   });
 
-  setPos(50);
+  setPos(focus ? 10 : 50);
 });
 
 /* Onglets : Vertiges / Amétropie / Vision des couleurs

@@ -1025,3 +1025,65 @@ p + p { margin-top: 14px; }
   .fx-diplopie .pen--fantome { transform: translateX(-50%) translateX(7px) translateY(-1px) rotate(12deg); }
   .scene--pen .pen { height: 74%; top: 13%; }
 }
+
+/* Petite note mise en avant dans un soin */
+.detail__body .detail__note {
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: var(--beige);
+  border-left: 4px solid var(--wood);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.detail__note strong { font-weight: 500; color: var(--green-dark); }
+
+/* Astigmatisme : scène de nuit (rue, phares, lampadaires) */
+.scene--night { background: #0b0f1c; }
+.scene--night .night { width: 100%; height: 100%; display: block; }
+
+/* Hypermétropie : mise au point interactive (comme le réglage d'un appareil photo) */
+.compare__stage--focus .compare__after { clip-path: none; }
+.compare__stage--focus .compare__line { display: none; }
+.compare__stage--focus .fx-hypermetropie { filter: blur(var(--flou, 4px)); transform: none; }
+.focus-scale {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500;
+  color: var(--green-dark);
+  pointer-events: none;
+}
+.focus-scale__track {
+  position: relative; flex: 1;
+  height: 4px; background: var(--beige-dark);
+}
+.focus-scale__net { /* zone où l'image est nette */
+  position: absolute; top: 0; bottom: 0;
+  left: 56%; width: 8%;
+  background: var(--green);
+}
+.focus-scale__marker {
+  position: absolute; top: 50%;
+  left: var(--pos);
+  width: 12px; height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--green-dark);
+}
+.compare--focus .scene--near { padding-top: 13%; }
+
+/* Photos réelles : vision double (stylo) et astigmatisme (rue de nuit) */
+.scene--pen::before { content: none; }
+.scene--pen img { position: absolute; inset: 0; }
+.scene--pen .photo-fantome { display: none; }
+.fx-diplopie .photo-fantome {
+  display: block;
+  opacity: 0.5;
+  transform: translate(2.2%, -0.6%);
+}
+.fx-diplopie img:not(.photo-fantome) { opacity: 0.78; }
+.scene--pen img { object-position: 50% 30%; }
+.scene--pen { background: #ece7df; }
+.scene--pen img { object-fit: contain; object-position: 60% 50%; }
