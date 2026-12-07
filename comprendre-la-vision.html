@@ -66,31 +66,47 @@
         </div>
 
         <div class="vision-panel" role="tabpanel" id="vertiges" aria-labelledby="onglet-vertiges">
-        <h3 class="vision__group">Les vertiges <em>d'origine visuelle</em></h3>
-        <p class="vision__intro">Quand les deux yeux ont du mal à travailler ensemble, le cerveau reçoit des images qui ne coïncident pas : sensation d'instabilité, vertiges, vision double, nausées ou fatigue. Un bilan orthoptique permet d'en rechercher la cause visuelle et, si besoin, de la rééduquer.</p>
-        <div class="compare-grid">
+        <h3 class="vision__group">Les vertiges <em>et la vision double</em></h3>
+        <div class="vertiges">
+          <div class="vertiges__text">
+            <h4>Le vertige, une sensation</h4>
+            <p>Un vertige ne se voit pas sur une image : c'est une sensation. Quand les informations envoyées par les yeux et par l'oreille interne ne s'accordent plus, le cerveau peut le traduire par :</p>
+            <ul class="list">
+              <li>des vertiges ou une impression que tout bouge</li>
+              <li>une instabilité, un déséquilibre</li>
+              <li>un mal des transports (voiture, bateau…)</li>
+              <li>une gêne dans les lieux très chargés visuellement</li>
+            </ul>
+            <p>Un bilan orthoptique permet d'en rechercher la part visuelle, et une rééducation vestibulaire peut aider à retrouver une stabilité.</p>
+            <a href="soins-orthoptie.html#vestibulaire" class="link-more">La prise en charge vestibulaire</a>
+          </div>
         <figure class="compare" data-effect="diplopie">
-          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec vision double" aria-valuemin="0" aria-valuemax="100">
-            <div class="compare__base scene"><img src="images/maison-sante.webp" alt="" width="918" height="506"></div>
+          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision double de près" aria-valuemin="0" aria-valuemax="100">
+            <div class="compare__base scene scene--pen">
+              <svg class="pen pen--fantome" viewBox="0 0 60 420" aria-hidden="true" focusable="false">
+                <rect x="14" y="6" width="32" height="150" rx="14" fill="url(#pen-corps)"/>
+                <rect x="40" y="18" width="7" height="110" rx="3.5" fill="url(#pen-metal)"/>
+                <rect x="13" y="150" width="34" height="10" fill="url(#pen-metal)"/>
+                <rect x="15" y="160" width="30" height="170" fill="url(#pen-corps)"/>
+                <path d="M15 330 L45 330 L36 382 L24 382 Z" fill="url(#pen-metal)"/>
+                <path d="M24 382 L36 382 L30 408 Z" fill="#2f2b26"/>
+              </svg>
+              <svg class="pen" viewBox="0 0 60 420" aria-hidden="true" focusable="false">
+                <rect x="14" y="6" width="32" height="150" rx="14" fill="url(#pen-corps)"/>
+                <rect x="40" y="18" width="7" height="110" rx="3.5" fill="url(#pen-metal)"/>
+                <rect x="13" y="150" width="34" height="10" fill="url(#pen-metal)"/>
+                <rect x="15" y="160" width="30" height="170" fill="url(#pen-corps)"/>
+                <path d="M15 330 L45 330 L36 382 L24 382 Z" fill="url(#pen-metal)"/>
+                <path d="M24 382 L36 382 L30 408 Z" fill="#2f2b26"/>
+              </svg>
+            </div>
             <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
             <span class="compare__tag compare__tag--left">Vision normale</span>
             <span class="compare__tag compare__tag--right">Vision double</span>
           </div>
           <figcaption class="compare__explain">
-            <h4>Vision double</h4>
-            <p>Les deux yeux ne visent plus exactement le même point : l'image est dédoublée. Elle peut apparaître en fin de journée, à la fatigue ou lors d'un trouble de la convergence.</p>
-          </figcaption>
-        </figure>
-        <figure class="compare" data-effect="vertige">
-          <div class="compare__stage" tabindex="0" role="slider" aria-label="Comparer la vision normale et la vision avec vertige visuel" aria-valuemin="0" aria-valuemax="100">
-            <div class="compare__base scene"><img src="images/maison-sante.webp" alt="" width="918" height="506"></div>
-            <div class="compare__line" aria-hidden="true"><span>‹ ›</span></div>
-            <span class="compare__tag compare__tag--left">Vision normale</span>
-            <span class="compare__tag compare__tag--right">Vertige visuel</span>
-          </div>
-          <figcaption class="compare__explain">
-            <h4>Vertige visuel</h4>
-            <p>Images instables, légèrement penchées et dédoublées : l'équilibre est perturbé, surtout dans les lieux très chargés visuellement (supermarché, foule, écrans).</p>
+            <h4>Vision double de près</h4>
+            <p>En fixant un objet proche, comme un stylo, les deux yeux ne convergent plus exactement sur lui : il apparaît légèrement dédoublé. C'est fréquent en cas d'insuffisance de convergence, surtout en fin de journée.</p>
           </figcaption>
         </figure>
         </div>
@@ -223,14 +239,12 @@
       <filter id="f-protanopie"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/></filter>
       <filter id="f-deuteranopie"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/></filter>
       <filter id="f-tritanopie"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/></filter>
+      <linearGradient id="pen-corps" x1="0" x2="1"><stop offset="0" stop-color="#4f6a4c"/><stop offset="0.35" stop-color="#8fae8b"/><stop offset="0.6" stop-color="#6c8569"/><stop offset="1" stop-color="#3f553d"/></linearGradient>
+      <linearGradient id="pen-metal" x1="0" x2="1"><stop offset="0" stop-color="#8c7448"/><stop offset="0.4" stop-color="#ead9a8"/><stop offset="1" stop-color="#7a6238"/></linearGradient>
       <filter id="f-astigmatisme" x="-5%" y="-5%" width="110%" height="110%">
         <feGaussianBlur in="SourceGraphic" stdDeviation="3.5 0.8" result="flou"/>
         <feOffset in="flou" dx="5" dy="-3" result="double"/>
         <feComposite in="flou" in2="double" operator="arithmetic" k1="0" k2="0.6" k3="0.4" k4="0"/>
-      </filter>
-      <filter id="f-diplopie" x="-5%" y="-5%" width="110%" height="110%">
-        <feOffset in="SourceGraphic" dx="18" dy="4" result="double"/>
-        <feComposite in="SourceGraphic" in2="double" operator="arithmetic" k1="0" k2="0.55" k3="0.45" k4="0"/>
       </filter>
     </svg>
 

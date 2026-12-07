@@ -829,8 +829,6 @@ p + p { margin-top: 14px; }
 }
 
 /* ---------- Comprendre la vision : onglets ---------- */
-.fx-diplopie { filter: url(#f-diplopie); }
-.fx-vertige  { filter: url(#f-diplopie) blur(1.2px); transform: rotate(-4deg) scale(1.12); }
 
 .vision-tabs {
   display: flex; justify-content: center; flex-wrap: wrap;
@@ -953,4 +951,77 @@ p + p { margin-top: 14px; }
   .hours-card::before { top: 14px; left: -14px; right: 14px; bottom: -14px; }
   .hours-card h3 { padding: 28px 22px 10px; }
   .hours-card .hours { padding: 4px 22px 26px; }
+}
+
+/* ---------- Encadré remboursement (page Soins) ---------- */
+.rembourse {
+  position: relative;
+  max-width: 760px;
+  margin: 70px auto 0;
+  padding: 46px 56px 40px;
+  background: var(--beige);
+  text-align: center;
+  scroll-margin-top: 20px;
+}
+.rembourse::before { /* liseré bois en haut */
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 8px;
+  background: url("images/bois.webp") center / cover;
+  filter: brightness(0.85) saturate(1.1);
+}
+.rembourse h2 { margin-bottom: 0; }
+.rembourse h2 em { font-style: italic; font-weight: 400; color: var(--green-dark); }
+.rembourse .wood-rule { margin-bottom: 22px; }
+.rembourse p { color: var(--text-soft); }
+.rembourse strong { color: var(--text); font-weight: 500; }
+.rembourse__small { font-size: 0.9rem; margin-top: 14px; }
+@media (max-width: 600px) {
+  .rembourse { padding: 36px 22px 30px; margin-top: 50px; }
+}
+
+/* ---------- Onglet Vertiges : texte + vision double avec un stylo ---------- */
+.vertiges {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  align-items: center;
+  margin-top: 36px;
+}
+.vertiges__text h4 { font-family: var(--font-title); font-weight: 500; font-size: 1.6rem; margin-bottom: 10px; }
+.vertiges__text p { color: var(--text-soft); }
+.vertiges__text .list { margin: 14px 0 18px; }
+
+/* Scène : un stylo fixé de près, sur fond de bureau en bois flou */
+.scene--pen {
+  background: url("images/bois.webp") center / cover;
+  display: flex; align-items: center; justify-content: center;
+}
+.scene--pen::before { /* lumière douce derrière le stylo */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 250, 240, 0.55), rgba(60, 40, 20, 0.25) 75%);
+}
+.pen {
+  position: absolute;
+  height: 84%; width: auto;
+  left: 50%; top: 8%;
+  transform: translateX(-50%) rotate(12deg);
+  filter: drop-shadow(6px 10px 8px rgba(40, 28, 14, 0.35));
+}
+.pen--fantome { display: none; }
+/* Vision double : un second stylo, à peine décalé et transparent */
+.fx-diplopie .pen--fantome {
+  display: block;
+  transform: translateX(-50%) translateX(10px) translateY(-2px) rotate(12deg);
+  opacity: 0.45;
+  filter: blur(0.4px);
+}
+.fx-diplopie .pen:not(.pen--fantome) { opacity: 0.85; }
+
+@media (max-width: 900px) {
+  .vertiges { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 600px) {
+  .fx-diplopie .pen--fantome { transform: translateX(-50%) translateX(7px) translateY(-1px) rotate(12deg); }
+  .scene--pen .pen { height: 74%; top: 13%; }
 }
