@@ -1074,16 +1074,9 @@ p + p { margin-top: 14px; }
 }
 .compare--focus .scene--near { padding-top: 13%; }
 
-/* Photos réelles : vision double (stylo) et astigmatisme (rue de nuit) */
-.scene--pen::before { content: none; }
-.scene--pen img { position: absolute; inset: 0; }
-.scene--pen .photo-fantome { display: none; }
-.fx-diplopie .photo-fantome {
-  display: block;
-  opacity: 0.5;
-  transform: translate(2.2%, -0.6%);
-}
-.fx-diplopie img:not(.photo-fantome) { opacity: 0.78; }
-.scene--pen img { object-position: 50% 30%; }
-.scene--pen { background: #ece7df; }
-.scene--pen img { object-fit: contain; object-position: 60% 50%; }
+/* Astigmatisme : photo réelle de rue de nuit (le stylo de la vision double est dessiné) */
+
+/* Accueil : dessin de la Maison de Santé encadré de bois, centré */
+.framed--accueil { max-width: 900px; margin: 0 auto 60px; position: relative; left: 14px; }
+@media (max-width: 600px) { .framed--accueil { left: 0; margin: 0 0 44px 22px; } }
+.contact-section .wood-frame iframe { min-height: 380px; }
