@@ -48,7 +48,7 @@ document.querySelectorAll(".compare").forEach(function (figure) {
 /* Onglets : Vertiges / Amétropie / Vision des couleurs
    - Un clic affiche le thème choisi, sans animation.
    - Au clavier : flèches gauche / droite entre les onglets.
-   - L'adresse de la page garde le thème (#vertiges, #ametropie, #couleurs). */
+   - L'adresse de la page garde le thème (#vision-double, #ametropie, #couleurs). */
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".vision-tabs__tab"));
   if (!tabs.length) return;
